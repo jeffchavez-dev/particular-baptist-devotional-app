@@ -413,10 +413,15 @@ function ScriptureResultsView({ lang, id, scriptFont, onNavigate, initialScope =
                         >
                           <div style={m.srRowTop}>
                             <span style={m.srRef}>{r.chapter}:{r.verse}</span>
-                            <span style={{ ...m.srWord, fontFamily: scriptFont, direction: isHeb ? 'rtl' : 'ltr' }}>
-                              {r.w}
+                            <span style={{ ...m.srContext, fontFamily: scriptFont, direction: isHeb ? 'rtl' : 'ltr' }}>
+                              {r.context
+                                ? r.context.map((cw, ci) => (
+                                    <span key={ci} style={cw.matched ? m.srContextMatch : m.srContextWord}>
+                                      {cw.w}{ci < r.context.length - 1 ? ' ' : ''}
+                                    </span>
+                                  ))
+                                : r.w}
                             </span>
-                            <span style={m.srTranslit}>{r.t}</span>
                             <span style={m.srGloss}>"{r.g}"</span>
                           </div>
                           {kjvVerse && (
@@ -1113,9 +1118,9 @@ const m = {
   },
   srRowTop: {
     display:'grid',
-    gridTemplateColumns:'56px 1fr',
+    gridTemplateColumns:'40px 1fr',
     gridTemplateRows:'auto auto',
-    columnGap:10,
+    columnGap:12,
   },
   srRef: {
     gridColumn:'1', gridRow:'1 / 3', alignSelf:'center',
@@ -1123,10 +1128,18 @@ const m = {
     letterSpacing:'0.02em',
     fontFamily:"'DM Sans',sans-serif",
   },
-  srWord: {
+  srContext: {
     gridColumn:'2', gridRow:'1',
-    fontSize:16, fontWeight:400, color:'var(--ink)', lineHeight:1.2,
-    fontFamily:"'Palatino Linotype','Palatino',serif",
+    fontSize:17, lineHeight:1.3,
+    wordBreak:'break-word',
+  },
+  srContextWord: {
+    color:'var(--ink-faint)',
+    fontWeight:400,
+  },
+  srContextMatch: {
+    color:'var(--ink)',
+    fontWeight:700,
   },
   srTranslit: {
     display:'none',
@@ -1139,7 +1152,7 @@ const m = {
   srKjvText: {
     fontSize:12, color:'var(--ink-muted)', lineHeight:1.5,
     fontFamily:"Georgia,serif", fontStyle:'italic',
-    paddingLeft:66, paddingRight:4,
+    paddingLeft:52, paddingRight:4,
     display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical', overflow:'hidden',
   },
 

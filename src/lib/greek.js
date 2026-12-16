@@ -98,14 +98,21 @@ export function searchGreekByStrongs(strongsId, maxResults = 300, onlyBook = nul
         const words = verses[vKey]
         if (!Array.isArray(words)) continue
         const vNum = parseInt(vKey)
-        for (const wd of words) {
+        for (let wi = 0; wi < words.length; wi++) {
+          const wd = words[wi]
           const n = parseInt(
             (wd.s || '').replace(/^[GgHh]/, '').replace(/[A-Za-z]+$/, ''), 10
           )
           if (n === targetNum) {
             total++
             if (results.length < cap) {
-              results.push({ book, chapter: ch, verse: vNum, w: wd.w, t: wd.t, g: wd.g })
+              // Capture ±2 words around the match for context display
+              const lo = Math.max(0, wi - 2)
+              const hi = Math.min(words.length - 1, wi + 2)
+              const context = words.slice(lo, hi + 1).map((cw, ci) => ({
+                w: cw.w, matched: lo + ci === wi,
+              }))
+              results.push({ book, chapter: ch, verse: vNum, w: wd.w, t: wd.t, g: wd.g, context })
             }
             break // one entry per verse
           }
