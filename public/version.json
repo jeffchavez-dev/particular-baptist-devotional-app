@@ -1,1 +1,1 @@
-{"version":"1.11.7","date":"2026-12-16","changelog":"Greek concordance results now show each matched word in its phrase context (±2 surrounding words), with the matched word bolded and neighbors dimmed — so you can distinguish ὁ υἱὸς τοῦ ἀνθρώπου from plain ἄνθρωπος at a glance."}
+{"version":"1.11.8","date":"2026-12-16","changelog":"Hebrew concordance results now also show each matched word in its phrase context (±2 surrounding words), matching the Greek concordance improvement — bolded match, dimmed neighbors, full RTL layout."}
