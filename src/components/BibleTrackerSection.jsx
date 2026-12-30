@@ -552,7 +552,8 @@ function PlanTabAuth({ userId, plans, setPlans, activeId, setActiveId }) {
     if (editingId) {
       updatePlan(editingId, { name: name || 'My Plan', ...cfg })
     } else {
-      createPlan({ ...cfg }, name || 'My Plan')
+      const created = createPlan({ ...cfg }, name || 'My Plan')
+      setActivePlanFn(created.id)
     }
     setEditorOpen(false)
     setEditingId(null)
